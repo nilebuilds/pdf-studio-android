@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/file_name">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edit_name"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="text" android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:hint="@string/folder_hint">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edit_folder"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="text" android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout
+            android:id="@+id/sec_page"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <TextView style="@style/SheetLabel" android:text="@string/page_size" />
+            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/group_size"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    app:selectionRequired="true" app:singleLine="true" app:singleSelection="true">
+                    <com.google.android.material.chip.Chip android:id="@+id/size_a4" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="@string/size_a4" />
+                    <com.google.android.material.chip.Chip android:id="@+id/size_a5" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/size_a5" />
+                    <com.google.android.material.chip.Chip android:id="@+id/size_letter" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/size_letter" />
+                    <com.google.android.material.chip.Chip android:id="@+id/size_legal" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/size_legal" />
+                    <com.google.android.material.chip.Chip android:id="@+id/size_fit" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/size_fit" />
+                </com.google.android.material.chip.ChipGroup>
+            </HorizontalScrollView>
+            <TextView style="@style/SheetLabel" android:text="@string/orientation" />
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/group_orient"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                app:selectionRequired="true" app:singleSelection="true">
+                <com.google.android.material.chip.Chip android:id="@+id/orient_auto" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="@string/orient_auto" />
+                <com.google.android.material.chip.Chip android:id="@+id/orient_portrait" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/orient_portrait" />
+                <com.google.android.material.chip.Chip android:id="@+id/orient_landscape" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/orient_landscape" />
+            </com.google.android.material.chip.ChipGroup>
+            <TextView style="@style/SheetLabel" android:text="@string/margin" />
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/group_margin"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                app:selectionRequired="true" app:singleSelection="true">
+                <com.google.android.material.chip.Chip android:id="@+id/margin_none" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/margin_none" />
+                <com.google.android.material.chip.Chip android:id="@+id/margin_small" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="@string/margin_small" />
+                <com.google.android.material.chip.Chip android:id="@+id/margin_large" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/margin_large" />
+            </com.google.android.material.chip.ChipGroup>
+        </LinearLayout>
+
+        <TextView android:id="@+id/quality_label" style="@style/SheetLabel" />
+        <com.google.android.material.slider.Slider
+            android:id="@+id/slider_quality"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:stepSize="5" android:value="75" android:valueFrom="30" android:valueTo="100" />
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:orientation="horizontal">
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/sw_target"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="@string/target_size" />
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="120dp" android:layout_height="wrap_content"
+                android:hint="@string/kb" android:enabled="true">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_target"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="number" android:text="1000" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/sec_sig"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/sw_sig"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/use_signature" />
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/sw_sig_all"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/signature_all" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_draw_sig"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/draw_signature" />
+        </LinearLayout>
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/sw_numbers"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/page_numbers" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:hint="@string/watermark">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edit_watermark"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="text" android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:hint="@string/password_hint"
+            app:endIconMode="password_toggle">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edit_password"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="textPassword" android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_sheet_done"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:text="@string/done" />
+    </LinearLayout>
+</ScrollView>

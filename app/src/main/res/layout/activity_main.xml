@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:id="@+id/root"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <LinearLayout
+            android:id="@+id/header"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@drawable/bg_header" android:orientation="vertical"
+            android:paddingStart="24dp" android:paddingEnd="24dp"
+            android:paddingTop="28dp" android:paddingBottom="36dp">
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/app_name" android:textColor="@color/white"
+                android:textSize="30sp" android:textStyle="bold" />
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:text="@string/tagline"
+                android:textColor="#DDD8FF" android:textSize="15sp" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+            <include android:id="@+id/card_images" layout="@layout/card_tool" />
+            <include android:id="@+id/card_scan" layout="@layout/card_tool" />
+            <include android:id="@+id/card_idcard" layout="@layout/card_tool" />
+            <include android:id="@+id/card_merge" layout="@layout/card_tool" />
+            <include android:id="@+id/card_split" layout="@layout/card_tool" />
+            <include android:id="@+id/card_reorder" layout="@layout/card_tool" />
+            <include android:id="@+id/card_toimg" layout="@layout/card_tool" />
+            <include android:id="@+id/card_library" layout="@layout/card_tool" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/footer"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center" android:padding="20dp"
+            android:text="@string/offline_note" android:textColor="@color/muted" android:textSize="13sp" />
+    </LinearLayout>
+</ScrollView>
