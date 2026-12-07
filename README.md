@@ -40,13 +40,13 @@ The images above are design mockups of the app screens, not device screenshots.
 
 ## التثبيت
 
-1. نزّل ملف الـ APK من صفحة [Releases](../../releases).
+1. نزّل ملف الـ APK من صفحة [Releases](https://github.com/nilebuilds/pdf-studio-android/releases/latest).
 2. افتح الملف، ولو النظام سأل اسمح بالتثبيت من مصدر غير معروف.
-3. يعمل على أندرويد 7.0 (API 24) وأحدث.
+3. يعمل على أندرويد 10 (API 29) وأحدث.
 
 ## Install
 
-Download the APK from [Releases](../../releases), open it, and allow installs from unknown sources if Android asks. Android 7.0 (API 24) or newer.
+Download the APK from [Releases](https://github.com/nilebuilds/pdf-studio-android/releases/latest), open it, and allow installs from unknown sources if Android asks. Android 10 (API 29) or newer.
 
 ## البناء من المصدر · Build from source
 
